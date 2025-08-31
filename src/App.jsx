@@ -1,47 +1,25 @@
-import { useCallback, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./App.module.css";
-import { Field } from "./components/Field";
 
-function App() {
-  console.log("-----------App-----------");
-  const [num, setNum] = useState(0);
-  const [degree, setDegree] = useState(0);
+function App({ message }) {
+  const [screenWith, setScreenWith] = useState(window.innerWidth);
 
-  const onNumChange = useCallback(({ target }) => {
-    setNum(Number(target.value));
+  useEffect(() => {
+    console.log(message);
+
+    const updateScreenWith = () => {
+      setScreenWith(window.innerWidth);
+    };
+
+    window.addEventListener("resize", updateScreenWith);
+    return () => {
+      window.removeEventListener("resize", updateScreenWith);
+    };
   }, []);
-
-  // const onNumChange = useMemo(() => {
-  //   ({ target }) => {
-  //     setNum(Number(target.value));
-  //   };
-  // }, []);
-
-  const onDegreeChange = useCallback(({ target }) => {
-    setDegree(Number(target.value));
-  }, []);
-
-  // const result = Math.pow(num, degree);
-
-  const hardCalculatedNum = useMemo(
-    () => new Array(20000000).fill(0).reduce((res, el) => res + el, num),
-    [num]
-  );
-
-  const result = Math.pow(hardCalculatedNum, degree);
 
   return (
     <div className={styles.app}>
-      <div className={styles.result}>
-        {num} в степени {degree} = {result}
-      </div>
-      <Field name="num" label="Число" value={num} onChange={onNumChange} />
-      <Field
-        name="degree"
-        label="Степень"
-        value={degree}
-        onChange={onDegreeChange}
-      />
+      {message}: {screenWith}
     </div>
   );
 }
