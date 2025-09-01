@@ -9,8 +9,8 @@ function App() {
     <div className={styles.app}>
       {/* <UserWidget render={(user) => <HelloMessage user={user} />} /> */}
       {/* <UserWidget render={(user) => <GoodByMessage user={user} />} /> */}
-      <UserWidget Message={HelloMessage} />
-      <UserWidget Message={GoodByMessage} />
+      <UserWidget />
+      {/* <UserWidget Message={GoodByMessage} /> */}
     </div>
   );
 }
