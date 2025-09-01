@@ -1,25 +1,16 @@
-import { useEffect, useState } from "react";
+import React from "react";
 import styles from "./App.module.css";
+import { UserWidget } from "./components/UserWidget";
+import { HelloMessage } from "./components/HelloMessage";
+import GoodByMessage from "./components/GoodByMessage";
 
-function App({ message }) {
-  const [screenWith, setScreenWith] = useState(window.innerWidth);
-
-  useEffect(() => {
-    console.log(message);
-
-    const updateScreenWith = () => {
-      setScreenWith(window.innerWidth);
-    };
-
-    window.addEventListener("resize", updateScreenWith);
-    return () => {
-      window.removeEventListener("resize", updateScreenWith);
-    };
-  }, []);
-
+function App() {
   return (
     <div className={styles.app}>
-      {message}: {screenWith}
+      {/* <UserWidget render={(user) => <HelloMessage user={user} />} /> */}
+      {/* <UserWidget render={(user) => <GoodByMessage user={user} />} /> */}
+      <UserWidget Message={HelloMessage} />
+      <UserWidget Message={GoodByMessage} />
     </div>
   );
 }
